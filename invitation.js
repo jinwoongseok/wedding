@@ -55,12 +55,9 @@ addEventListener('scroll', requestChapterUpdate, { passive: true });
 addEventListener('resize', requestChapterUpdate);
 addEventListener('pageshow', requestChapterUpdate);
 
-const viewer = $('#viewer');
-const photo = $('#viewer .current');
-const photos = $$('.album a');
 const options = $('#calendar-options');
 const manual = $('#manual-copy');
-const hasDialog = typeof viewer.showModal === 'function';
+const hasDialog = typeof options.showModal === 'function';
 
 function openDialog(dialog) {
   if (hasDialog) dialog.showModal();
@@ -91,23 +88,7 @@ for (const dialog of $$('dialog')) {
   });
 }
 
-let index = 0;
-function showPhoto(target) {
-  index = (target + photos.length) % photos.length;
-  photo.src = photos[index].href;
-  photo.alt = photos[index].querySelector('img').alt;
-  $('.position').textContent = (index + 1) + ' / ' + photos.length;
-}
 if (hasDialog) {
-  photos.forEach((link, i) => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      showPhoto(i);
-      openDialog(viewer);
-    });
-  });
   $('#save').addEventListener('click', event => {
     event.preventDefault();
     openDialog(options);
@@ -116,27 +97,6 @@ if (hasDialog) {
     action.addEventListener('click', () => options.close());
   });
 }
-$('.prev').addEventListener('click', () => showPhoto(index - 1));
-$('.next').addEventListener('click', () => showPhoto(index + 1));
-viewer.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showPhoto(index - 1);
-  if (event.key === 'ArrowRight') showPhoto(index + 1);
-});
-
-let start;
-photo.addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-photo.addEventListener('touchcancel', () => { start = null; });
-photo.addEventListener('touchend', event => {
-  if (!start || window.visualViewport?.scale > 1) return;
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
-  start = null;
-  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-    showPhoto(index + (dx < 0 ? 1 : -1));
-  }
-}, { passive: true });
 
 let toastTimer;
 function notify(message) {
@@ -248,10 +208,11 @@ music.addEventListener('click', async () => {
   }
 });
 
+const photos = $$('.album [data-photo]');
 const more = $('#more');
 const initialCount = 12;
 function gallerySize(expanded) {
-  photos.forEach((link, i) => { link.hidden = !expanded && i >= initialCount; });
+  photos.forEach((photo, i) => { photo.hidden = !expanded && i >= initialCount; });
   more.setAttribute('aria-expanded', String(expanded));
   $('#more span').textContent = expanded ? '사진 접기' : '사진 더보기';
   $('#more small').textContent = (expanded ? photos.length : initialCount) + ' / ' + photos.length;
@@ -262,12 +223,93 @@ more.addEventListener('click', () => {
   const expand = more.getAttribute('aria-expanded') !== 'true';
   gallerySize(expand);
   if (expand) {
-    photos[initialCount].focus({ preventScroll: true });
     photos[initialCount].scrollIntoView({ block: 'nearest' });
   } else {
     $('#gallery').scrollIntoView({ block: 'start' });
   }
 });
+
+const viewer = $('#viewer');
+const bigPhoto = $('#viewer-photo');
+const photoControls = $('.viewer-controls');
+const photoCounter = $('.viewer-controls span');
+let selectedPhoto;
+let touchStart;
+let photoOrigin;
+
+function displayPhoto(button) {
+  selectedPhoto = button;
+  const index = photos.indexOf(button);
+  const thumb = button.querySelector('img');
+  photoControls.hidden = index < 0 || photos.length < 2;
+  photoCounter.textContent = index < 0 ? '' : (index + 1) + ' / ' + photos.length;
+  bigPhoto.alt = thumb.alt;
+  bigPhoto.src = button.dataset.photo;
+}
+function stepPhoto(direction) {
+  if (photoControls.hidden) return;
+  const index = (photos.indexOf(selectedPhoto) + direction + photos.length) % photos.length;
+  displayPhoto(photos[index]);
+}
+for (const button of $$('[data-photo]')) {
+  button.setAttribute('aria-label', button.querySelector('img').alt + ' 크게 보기');
+  button.addEventListener('click', () => {
+    const box = button.getBoundingClientRect();
+    photoOrigin = { button, position: (box.top + box.height / 2) / innerHeight };
+    displayPhoto(button);
+    openDialog(viewer);
+  });
+}
+bigPhoto.addEventListener('error', () => {
+  if (!selectedPhoto) return;
+  const fallback = selectedPhoto.querySelector('img').src;
+  if (bigPhoto.src !== fallback) bigPhoto.src = fallback;
+});
+photoControls.querySelector('button:first-child').addEventListener('click', () => stepPhoto(-1));
+photoControls.querySelector('button:last-child').addEventListener('click', () => stepPhoto(1));
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) closeDialog(viewer);
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') stepPhoto(-1);
+  if (event.key === 'ArrowRight') stepPhoto(1);
+  if (!hasDialog && event.key === 'Escape') closeDialog(viewer);
+});
+viewer.addEventListener('close', () => {
+  if (viewer.hasAttribute('open')) return;
+  touchStart = null;
+  selectedPhoto = null;
+  bigPhoto.removeAttribute('src');
+  // Restore the original thumbnail's position even after rotating the phone.
+  const { button, position } = photoOrigin;
+  button.focus({ preventScroll: true });
+  const box = button.getBoundingClientRect();
+  window.scrollBy({ top: box.top + box.height / 2 - position * innerHeight, behavior: 'instant' });
+  photoOrigin = null;
+});
+
+// Ignore multi-touch gestures, including WebKit's separate pinch events.
+viewer.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  if (!touchStart) event.preventDefault();
+}, { passive: false });
+viewer.addEventListener('touchcancel', () => { touchStart = null; });
+viewer.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    event.preventDefault();
+    stepPhoto(dx < 0 ? 1 : -1);
+  }
+}, { passive: false });
+for (const type of ['gesturestart', 'gesturechange', 'dblclick']) {
+  viewer.addEventListener(type, event => event.preventDefault(), { passive: false });
+}
+viewer.addEventListener('wheel', event => {
+  if (event.ctrlKey || event.metaKey) event.preventDefault();
+}, { passive: false });
 
 function showContactSection(side, members) {
   const list = $('#contact-list');
