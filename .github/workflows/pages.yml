@@ -27,7 +27,6 @@ jobs:
       - name: Prepare website and absolute sharing links
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
-          NAVER_MAP_KEY: ${{ vars.NAVER_MAP_KEY }}
         run: |
           mkdir public
           cp -R assets style.css invitation.js wedding.ics public/

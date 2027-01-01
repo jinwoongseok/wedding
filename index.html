@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173b2b">
+  <meta name="theme-color" content="#eff0e6">
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="rsvp-endpoint" content="https://jinwoong-shinyoung-rsvp.fragrantjam4096.chatgpt.site/api/rsvp">
@@ -36,9 +36,7 @@
     </symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="15.7" rx="3" ry="2.4"/></symbol>
-    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 0 1 15-2l2 3m0-6v6h-6M20 15a8.5 8.5 0 0 1-15 2l-2-3m0 6v-6h6"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.8 3H4c-2 0-2 2-1 6 2 6 6 10 12 12 4 1 6 1 6-1v-4l-5-2-2 2q-4-2-6-6l2-2z"/></symbol>
     <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 12q0 8-9 8a13 13 0 0 1-4-.7L3 21l1.2-4.6A8 8 0 0 1 3 12c0-11 18-11 18 0Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/></symbol>
@@ -55,30 +53,15 @@
           <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
-        <p lang="en">Wedding Invitation</p>
+        <p lang="en">INVITATION</p>
         <button type="button" class="tool js-only" data-share aria-label="청첩장 공유하기">
           <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
         </button>
       </div>
       <div class="arrangement">
-        <div class="card-space">
-          <button type="button" class="photocard" aria-pressed="false" aria-label="포토카드 뒷면 읽기">
-            <span class="card-face front">
-              <span class="garden-window">
-                <img class="pane pane-left" src="assets/photos/0655-thumb.webp" alt="" width="430" height="645">
-                <img class="pane pane-main" src="assets/photos/cover-small.webp" srcset="assets/photos/cover-small.webp 900w, assets/photos/cover.webp 1440w"
-                  sizes="(min-width: 880px) 220px, 48vw" width="900" height="1350" alt="흰 꽃이 핀 정원에서 나란히 앉은 진웅과 신영" fetchpriority="high">
-                <img class="pane pane-right" src="assets/photos/0324-thumb.webp" alt="" width="430" height="645">
-              </span>
-              <span class="flip-control js-only" aria-hidden="true"><svg class="icon"><use href="#i-flip"/></svg></span>
-            </span>
-            <span class="card-face reverse" aria-hidden="true">
-              <span class="postal"><span lang="en">POST CARD</span><img src="assets/stamp.svg" width="146" height="102" alt=""></span>
-              <span id="postcard-note">오월의 햇살이 좋은 날,<br>저희 두 사람이 결혼합니다.<br><br>소중한 분들과 함께라면<br>더없이 기쁜 하루가 될 거예요.</span>
-              <span class="sign">진웅과 신영 드림</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>
-            </span>
-          </button>
+        <div class="portrait">
+          <img src="assets/photos/cover-small.webp" srcset="assets/photos/cover-small.webp 900w, assets/photos/cover.webp 1440w"
+            sizes="(min-width: 880px) 465px, 76vw" width="900" height="1350" alt="흰 꽃이 핀 정원에서 나란히 앉은 진웅과 신영" fetchpriority="high">
         </div>
         <div class="intro-copy">
           <h1><span>석진웅</span><em aria-hidden="true">&amp;</em><span>박신영</span><span class="sr-only">의 결혼식</span></h1>
@@ -179,17 +162,18 @@
           </button>
         </div>
         <div class="venue-map">
-          <div id="naver-map" hidden aria-label="루이비스 중구 네이버 지도"></div>
-          <a id="venue-preview" href="https://map.naver.com/p/search/루이비스웨딩홀%20중구점" target="_blank" rel="noopener noreferrer">
-            <span class="map-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-            <strong>루이비스 중구</strong>
-            <span>한국경제신문사 18층 · 다산홀</span>
-            <span class="map-open">네이버 지도에서 위치 보기</span>
+          <a href="https://map.kakao.com/link/map/14921865" target="_blank" rel="noopener noreferrer">
+            <img class="venue-plan" src="https://t1.kakaocdn.net/roughmap/imgmap/b1e672c9cb5e7f71ccfc060a1d571a60d6816cf150d4656c660b64b997e80ec3"
+              alt="충정로역 4번 출구에서 루이비스웨딩홀 중구점까지의 카카오맵 약도" width="358" height="238" loading="lazy">
+            <span class="map-caption">
+              <img src="https://t1.kakaocdn.net/localimg/localimages/07/2018/pc/common/logo_kakaomap.png" width="72" height="16" alt="카카오맵" loading="lazy">
+              지도 크게 보기
+            </span>
           </a>
         </div>
         <div class="actions map-actions">
-          <a class="action primary" href="https://map.naver.com/p/search/루이비스웨딩홀%20중구점" target="_blank" rel="noopener noreferrer">네이버 지도</a>
-          <a class="action" href="https://map.kakao.com/link/map/루이비스웨딩홀%20중구점,37.5605858184,126.9673359261" target="_blank" rel="noopener noreferrer">카카오맵</a>
+          <a class="action primary" href="https://map.kakao.com/link/map/14921865" target="_blank" rel="noopener noreferrer">카카오맵</a>
+          <a class="action" href="https://map.naver.com/p/search/루이비스웨딩홀%20중구점" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           <button class="action js-only" id="open-tmap" type="button" aria-haspopup="dialog">티맵</button>
         </div>
         <dl class="directions">
