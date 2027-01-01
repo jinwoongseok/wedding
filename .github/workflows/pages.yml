@@ -1,0 +1,38 @@
+name: Wedding invitation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Prepare website and absolute sharing links
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir public
+          cp -R assets style.css invitation.js wedding.ics public/
+          node scripts/build.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: publish
+        uses: actions/deploy-pages@v4

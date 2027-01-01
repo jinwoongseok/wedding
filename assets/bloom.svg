@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 236 88">
+  <defs>
+    <path id="leaf" d="M0 0C7-3 9-20 30-17C26-15 16-2 0 0Z"/>
+    <path id="petal" d="M0-3C-3-9-8-12-6-18Q-5-22-2-20Q2-24 4-21Q9-22 8-16C9-12 5-7 2-3Z"/>
+    <g id="cosmos" stroke="#7e8461" stroke-width="1.35" fill="#fffdf8">
+      <use xlink:href="#petal" transform="rotate(5)"/>
+      <use xlink:href="#petal" transform="rotate(49) scale(.94 .91)"/>
+      <use xlink:href="#petal" transform="rotate(93) scale(.94 .97)"/>
+      <use xlink:href="#petal" transform="rotate(139)"/>
+      <use xlink:href="#petal" transform="rotate(184) scale(.95 .9)"/>
+      <use xlink:href="#petal" transform="rotate(227)"/>
+      <use xlink:href="#petal" transform="rotate(272)"/>
+      <use xlink:href="#petal" transform="rotate(314) scale(1 .92)"/>
+      <path d="M1-5L3-14M4-4L11-9M5 0L14 2M4 4L9 10M-1 5L-3 12M-4 4L-10 10M-4 0L-13-2M-3-4L-8-12" fill="none" stroke-width=".9"/>
+      <circle r="5.4" fill="#bd985d" stroke="#bd985d"/>
+      <path d="M-2 0L-1-2M0 3L1 1M3-1L4-2" stroke="#fff8e0"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#788060" stroke-width="1.8" stroke-linecap="round">
+    <path d="M19 37C50 55 92 55 131 78M109 78C126 66 189 56 220 30M121 72Q106 60 111 32M130 69Q140 52 150 48M88 61Q65 29 42 28M152 61Q178 45 181 20"/>
+    <path d="M92 62Q71 60 57 70M77 58Q57 45 58 34M165 56Q186 60 204 54M136 65Q160 73 176 70"/>
+  </g>
+  <g fill="#7a8566">
+    <use xlink:href="#leaf" transform="translate(83 54) rotate(268) scale(.9)"/>
+    <use xlink:href="#leaf" transform="translate(69 42) rotate(262) scale(.74)"/>
+    <use xlink:href="#leaf" transform="translate(90 62) rotate(189) scale(1.32 .84)"/>
+    <use xlink:href="#leaf" transform="translate(53 50) rotate(198) scale(1.1 .8)"/>
+    <use xlink:href="#leaf" transform="translate(36 45) rotate(235) scale(1.07 .9)"/>
+    <use xlink:href="#leaf" transform="translate(108 64) rotate(256) scale(.85)"/>
+    <use xlink:href="#leaf" transform="translate(148 63) rotate(47) scale(1.18 1.1)"/>
+    <use xlink:href="#leaf" transform="translate(165 51) rotate(-42) scale(.92)"/>
+    <use xlink:href="#leaf" transform="translate(188 48) rotate(-36) scale(.86 .8)"/>
+    <use xlink:href="#leaf" transform="translate(206 40) rotate(-11) scale(1 .83)"/>
+    <use xlink:href="#leaf" transform="translate(189 56) rotate(20) scale(.95 .72)"/>
+  </g>
+  <g fill="#9b9c78">
+    <use xlink:href="#leaf" transform="translate(47 47) rotate(217) scale(.72 .56)"/>
+    <use xlink:href="#leaf" transform="translate(105 67) rotate(180) scale(.81 .72)"/>
+    <use xlink:href="#leaf" transform="translate(175 43) rotate(2) scale(.7 .65)"/>
+    <use xlink:href="#leaf" transform="translate(179 57) rotate(40) scale(.7 .6)"/>
+    <use xlink:href="#leaf" transform="translate(124 70) rotate(-46) scale(.92 .5)"/>
+  </g>
+  <use xlink:href="#cosmos" transform="translate(108 31) rotate(-16) scale(1.11)"/>
+  <use xlink:href="#cosmos" transform="translate(147 41) rotate(12) scale(.74)"/>
+  <use xlink:href="#cosmos" transform="translate(43 24) rotate(-25) scale(.48)"/>
+  <use xlink:href="#cosmos" transform="translate(181 18) rotate(23) scale(.44)"/>
+</svg>

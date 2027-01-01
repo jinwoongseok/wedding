@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 82" fill="#fffefa" stroke="#838674" stroke-width="1.9" stroke-linejoin="round">
+  <title>흰 국화</title>
+  <defs>
+    <path id="p" d="M-1 0C-2-10-13-24-5-32Q1-37 5-32C10-23 3-17 1 0Z"/>
+    <g id="four">
+      <use xlink:href="#p"/><use xlink:href="#p" transform="rotate(22.5)"/>
+      <use xlink:href="#p" transform="rotate(45)"/><use xlink:href="#p" transform="rotate(67.5)"/>
+    </g>
+    <g id="ring">
+      <use xlink:href="#four"/><use xlink:href="#four" transform="rotate(90)"/>
+      <use xlink:href="#four" transform="rotate(180)"/><use xlink:href="#four" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <path fill="#818b70" stroke="none" d="M40 59L29 81L26 80L38 57M34 68Q12 75 2 53Q22 51 34 68M34 70Q53 54 70 65Q58 79 34 70"/>
+  <g transform="translate(40 34) scale(.94)">
+    <use xlink:href="#ring"/>
+    <use xlink:href="#ring" transform="rotate(11) scale(.76)" stroke-width="2.2"/>
+    <use xlink:href="#ring" transform="rotate(20) scale(.5)" stroke-width="3.2"/>
+    <circle r="8.7" fill="#dfc980" stroke="#a99760"/>
+  </g>
+</svg>
