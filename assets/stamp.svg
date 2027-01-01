@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 146 102">
+  <defs>
+    <path id="petal" d="M0 0C-7-9-12-16-7-22Q-1-30 7-22C14-17 7-7 0 0" fill="#fdfcf6" stroke="#879374" stroke-width=".7"/>
+  </defs>
+  <path fill="#dfe4d3" stroke="#fffef9" stroke-dasharray="4 3" stroke-width="5" d="M69 3H141V98H69Z"/>
+  <path stroke="#fafbf5" fill="none" d="M75 9H135V92H75Z"/>
+  <g transform="translate(105 42) rotate(8)">
+    <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(45)"/><use xlink:href="#petal" transform="rotate(90)"/>
+    <use xlink:href="#petal" transform="rotate(135)"/><use xlink:href="#petal" transform="rotate(180)"/>
+    <use xlink:href="#petal" transform="rotate(225)"/><use xlink:href="#petal" transform="rotate(270)"/>
+    <use xlink:href="#petal" transform="rotate(315)"/><circle r="6" fill="#bb965d"/>
+  </g>
+  <text x="105" y="83" text-anchor="middle" fill="#566249" font-family="Georgia,serif" font-size="10" letter-spacing="2">09 MAY</text>
+  <g stroke="#58604c" stroke-width="1.3" fill="none" opacity=".64">
+    <circle cx="55" cy="61" r="31"/><circle cx="55" cy="61" r="27"/>
+    <path d="M1 49q13-7 25 0t25 0t25 0t25 0M1 59q13-7 25 0t25 0t25 0t25 0M1 69q13-7 25 0t25 0t25 0t25 0"/>
+  </g>
+</svg>

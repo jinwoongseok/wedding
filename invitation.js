@@ -197,4 +197,266 @@ for (const button of $$('[data-share]')) {
     await copyInvitation();
   });
 }
+// The address book supplies both the contact sheet and the RSVP recipient.
+const family = {
+  groom: [
+    { role: '신랑', name: '석진웅', phone: '000-0000-0000' },
+    { role: '어머니', name: '이은주', phone: '000-0000-0000' },
+  ],
+  bride: [
+    { role: '신부', name: '박신영', phone: '000-0000-0000' },
+    { role: '아버지', name: '박성근', phone: '000-0000-0000' },
+    { role: '어머니', name: '정지화', phone: '000-0000-0000' },
+  ],
+};
+const digits = phone => phone.replace(/\D/g, '');
+const callable = phone => /^0\d{8,10}$/.test(digits(phone)) && !/^0+$/.test(digits(phone));
+const card = $('.photocard');
+card.addEventListener('click', () => {
+  const flipped = card.getAttribute('aria-pressed') !== 'true';
+  card.setAttribute('aria-pressed', String(flipped));
+  card.setAttribute('aria-label', flipped ? '포토카드 사진 보기' : '포토카드 뒷면 읽기');
+  $('.front').setAttribute('aria-hidden', String(flipped));
+  $('.reverse').setAttribute('aria-hidden', String(!flipped));
+  if (flipped) card.setAttribute('aria-describedby', 'postcard-note');
+  else card.removeAttribute('aria-describedby');
+});
+
+const track = $('#soundtrack');
+const music = $('#music');
+track.volume = .35;
+function positionMusic() {
+  music.classList.toggle('playing-away', !track.paused && scrollY > 100);
+}
+function indicatePlayback(playing) {
+  music.setAttribute('aria-pressed', String(playing));
+  music.setAttribute('aria-label', playing ? '배경음악 일시 정지' : '배경음악 재생');
+  positionMusic();
+}
+track.addEventListener('playing', () => indicatePlayback(true));
+track.addEventListener('pause', () => indicatePlayback(false));
+addEventListener('scroll', positionMusic, { passive: true });
+music.addEventListener('click', async () => {
+  if (!track.paused) return track.pause();
+  try {
+    if (track.error || track.networkState === 3) track.load();
+    await track.play();
+  } catch (error) {
+    indicatePlayback(false);
+    if (error.name !== 'AbortError') notify('배경음악을 재생하지 못했습니다. 다시 눌러 주세요.');
+  }
+});
+
+const more = $('#more');
+const initialCount = 12;
+function gallerySize(expanded) {
+  photos.forEach((link, i) => { link.hidden = !expanded && i >= initialCount; });
+  more.setAttribute('aria-expanded', String(expanded));
+  $('#more span').textContent = expanded ? '사진 접기' : '사진 더보기';
+  $('#more small').textContent = (expanded ? photos.length : initialCount) + ' / ' + photos.length;
+}
+more.hidden = photos.length <= initialCount;
+gallerySize(false);
+more.addEventListener('click', () => {
+  const expand = more.getAttribute('aria-expanded') !== 'true';
+  gallerySize(expand);
+  if (expand) {
+    photos[initialCount].focus({ preventScroll: true });
+    photos[initialCount].scrollIntoView({ block: 'nearest' });
+  } else {
+    $('#gallery').scrollIntoView({ block: 'start' });
+  }
+});
+
+function showContactSection(side, members) {
+  const list = $('#contact-list');
+  const heading = document.createElement('h3');
+  heading.textContent = side;
+  list.append(heading);
+  for (const person of members) {
+    const row = document.createElement('div');
+    row.className = 'contact-line';
+    const info = document.createElement('div');
+    const role = document.createElement('small');
+    const name = document.createElement('strong');
+    const phone = document.createElement('span');
+    phone.className = 'phone';
+    role.textContent = person.role;
+    name.textContent = person.name;
+    phone.textContent = person.phone;
+    info.append(role, name, phone);
+    row.append(info);
+    for (const [scheme, label, symbol] of [['tel', '전화', 'phone'], ['sms', '문자', 'text']]) {
+      const link = document.createElement('a');
+      link.setAttribute('aria-label', person.name + ' ' + label);
+      link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + symbol + '"/></svg>';
+      if (callable(person.phone)) {
+        link.href = scheme + ':' + digits(person.phone);
+      } else {
+        link.setAttribute('aria-disabled', 'true');
+        $('#sample-warning').hidden = false;
+      }
+      row.append(link);
+    }
+    list.append(row);
+  }
+}
+showContactSection('신랑 측', family.groom);
+showContactSection('신부 측', family.bride);
+$('#show-contacts').addEventListener('click', () => {
+  if (hasDialog) openDialog($('#contacts'));
+  else window.alert(Object.values(family).flat().map(p => p.role + ' ' + p.name + ' ' + p.phone).join('\n'));
+});
+
+const form = $('#rsvp-form');
+const count = $('#people');
+const guest = form.elements.guest;
+function updateParty() {
+  const attending = form.elements.attend.value === 'yes';
+  $('#party').hidden = !attending;
+  count.disabled = !attending;
+  $('[data-change="-1"]').disabled = Number(count.value) <= 1;
+  $('[data-change="1"]').disabled = Number(count.value) >= Number(count.max);
+}
+form.addEventListener('change', updateParty);
+count.addEventListener('input', updateParty);
+guest.addEventListener('input', () => guest.setCustomValidity(''));
+for (const button of $$('[data-change]')) {
+  button.addEventListener('click', () => {
+    count.value = Math.min(Number(count.max), Math.max(1, Number(count.value) + Number(button.dataset.change)));
+    updateParty();
+  });
+}
+addEventListener('pageshow', updateParty);
+updateParty();
+
+const rsvp = $('#rsvp');
+const status = $('#rsvp-status');
+const confirmation = $('#rsvp-success');
+const submit = form.querySelector('[type="submit"]');
+const promptKey = 'wedding-rsvp-prompt';
+const endpoint = $('meta[name="rsvp-endpoint"]')?.content;
+let responseId;
+let seenPrompt = false;
+try { seenPrompt = sessionStorage.getItem(promptKey) === 'shown'; } catch { /* Session storage is optional. */ }
+
+function showRsvp() {
+  if (rsvp.open) return;
+  seenPrompt = true;
+  try { sessionStorage.setItem(promptKey, 'shown'); } catch { /* In-app browsers may restrict storage. */ }
+  if (hasDialog) openDialog(rsvp);
+  else {
+    rsvp.setAttribute('open', '');
+    rsvp.scrollIntoView();
+  }
+}
+$$('[data-rsvp]').forEach(button => button.addEventListener('click', showRsvp));
+$('[data-rsvp-done]').addEventListener('click', () => rsvp.close());
+$('[data-rsvp-edit]').addEventListener('click', () => {
+  confirmation.hidden = true;
+  form.hidden = false;
+  guest.focus();
+});
+if (hasDialog && 'IntersectionObserver' in window && !seenPrompt) {
+  const observer = new IntersectionObserver(entries => {
+    if (seenPrompt) return observer.disconnect();
+    if (entries.some(entry => entry.isIntersecting) && !$('dialog[open]')) {
+      showRsvp();
+      observer.disconnect();
+    }
+  }, { rootMargin: '-60px 0px -30% 0px' });
+  observer.observe($('#venue-title'));
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const name = guest.value.trim();
+  if (!name) {
+    guest.setCustomValidity('성함을 입력해 주세요.');
+    guest.reportValidity();
+    return;
+  }
+
+  if (!endpoint || location.protocol === 'file:') {
+    status.textContent = '미리보기입니다. 실제 회신은 온라인 청첩장에서 보내주세요.';
+    return;
+  }
+
+  status.textContent = '';
+  const values = new FormData(form);
+  const attending = values.get('attend') === 'yes';
+  responseId ??= crypto.randomUUID();
+  const answers = {
+    id: responseId,
+    guest: name,
+    side: values.get('side'),
+    attending,
+    people: attending ? Number(values.get('people')) : 0,
+    message: values.get('message').trim(),
+  };
+
+  submit.disabled = true;
+  submit.setAttribute('aria-busy', 'true');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(answers),
+      signal: controller.signal,
+    });
+    const receipt = await response.json();
+    if (!response.ok || receipt.saved !== true) throw new Error('RSVP was not confirmed');
+    form.hidden = true;
+    confirmation.hidden = false;
+    if (rsvp.open) confirmation.querySelector('p').focus();
+  } catch {
+    status.textContent = '접수 여부를 확인하지 못했습니다. 잠시 뒤 다시 보내주세요.';
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
+    submit.removeAttribute('aria-busy');
+  }
+});
+
+$('#open-tmap').addEventListener('click', () => {
+  const tmap = $('#tmap-options');
+  if (hasDialog) openDialog(tmap);
+  else location.href = tmap.querySelector('a').href;
+});
+$('#tmap-options [data-copy]').addEventListener('click', event => {
+  $('#tmap-options').close();
+  copyText(event.currentTarget.dataset.copy, '목적지를 복사했습니다.');
+});
+
+const mapKey = $('meta[name="naver-map-key"]')?.content;
+if (mapKey && 'IntersectionObserver' in window) {
+  const map = $('#naver-map');
+  window.showVenueMap = () => {
+    const point = new naver.maps.LatLng(37.5605858184, 126.9673359261);
+    map.hidden = false;
+    const view = new naver.maps.Map(map, {
+      center: point, zoom: 16, minZoom: 13, zoomControl: true,
+      draggable: false, scrollWheel: false, pinchZoom: false,
+    });
+    new naver.maps.Marker({ position: point, map: view, title: '루이비스 중구' });
+    naver.maps.Event.once(view, 'tilesloaded', () => { $('#venue-preview').hidden = true; });
+  };
+  window.navermap_authFailure = () => {
+    map.hidden = true;
+    $('#venue-preview').hidden = false;
+  };
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    const script = document.createElement('script');
+    script.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' +
+      encodeURIComponent(mapKey) + '&callback=showVenueMap';
+    script.referrerPolicy = 'strict-origin-when-cross-origin';
+    document.head.append(script);
+  }, { rootMargin: '250px' });
+  observer.observe($('.venue-map'));
+}
 root.classList.add('js');
