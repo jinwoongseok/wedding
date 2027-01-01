@@ -46,6 +46,7 @@ function setActiveChapter() {
     if (current === i) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  promptAtVenue();
 }
 function requestChapterUpdate() {
   if (!frame) frame = requestAnimationFrame(setActiveChapter);
@@ -53,7 +54,6 @@ function requestChapterUpdate() {
 addEventListener('scroll', requestChapterUpdate, { passive: true });
 addEventListener('resize', requestChapterUpdate);
 addEventListener('pageshow', requestChapterUpdate);
-setActiveChapter();
 
 const viewer = $('#viewer');
 const photo = $('#viewer .current');
@@ -63,11 +63,23 @@ const manual = $('#manual-copy');
 const hasDialog = typeof viewer.showModal === 'function';
 
 function openDialog(dialog) {
-  dialog.showModal();
+  if (hasDialog) dialog.showModal();
+  else {
+    dialog.setAttribute('open', '');
+    dialog.classList.add('fallback-dialog');
+    dialog.querySelector('.close').focus({ preventScroll: true });
+  }
   root.classList.add('has-dialog');
 }
+
+function closeDialog(dialog) {
+  if (hasDialog) return dialog.close();
+  dialog.removeAttribute('open');
+  dialog.classList.remove('fallback-dialog');
+  dialog.dispatchEvent(new Event('close'));
+}
 for (const dialog of $$('dialog')) {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.close').addEventListener('click', () => closeDialog(dialog));
   dialog.addEventListener('close', () => {
     if (!$('dialog[open]')) root.classList.remove('has-dialog');
   });
@@ -75,7 +87,7 @@ for (const dialog of $$('dialog')) {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+        event.clientY < box.top || event.clientY > box.bottom) closeDialog(dialog);
   });
 }
 
@@ -323,40 +335,32 @@ const rsvp = $('#rsvp');
 const status = $('#rsvp-status');
 const confirmation = $('#rsvp-success');
 const submit = form.querySelector('[type="submit"]');
-const promptKey = 'wedding-rsvp-prompt';
+const venue = $('#venue');
+const venueTitle = $('#venue-title');
 const endpoint = $('meta[name="rsvp-endpoint"]')?.content;
 let responseId;
 let seenPrompt = false;
-try { seenPrompt = sessionStorage.getItem(promptKey) === 'shown'; } catch { /* Session storage is optional. */ }
 
 function showRsvp() {
-  if (rsvp.open) return;
+  if (rsvp.hasAttribute('open')) return;
   seenPrompt = true;
-  try { sessionStorage.setItem(promptKey, 'shown'); } catch { /* In-app browsers may restrict storage. */ }
-  if (hasDialog) openDialog(rsvp);
-  else {
-    rsvp.setAttribute('open', '');
-    rsvp.scrollIntoView();
-  }
+  openDialog(rsvp);
+  rsvp.scrollTop = 0;
 }
 $$('[data-rsvp]').forEach(button => button.addEventListener('click', showRsvp));
-$('[data-rsvp-done]').addEventListener('click', () => rsvp.close());
+$('[data-rsvp-done]').addEventListener('click', () => closeDialog(rsvp));
 $('[data-rsvp-edit]').addEventListener('click', () => {
   confirmation.hidden = true;
   form.hidden = false;
   guest.focus();
 });
-if (hasDialog && 'IntersectionObserver' in window && !seenPrompt) {
-  const observer = new IntersectionObserver(entries => {
-    if (seenPrompt) return observer.disconnect();
-    if (entries.some(entry => entry.isIntersecting) && !$('dialog[open]')) {
-      showRsvp();
-      observer.disconnect();
-    }
-  }, { rootMargin: '-60px 0px -30% 0px' });
-  observer.observe($('#venue-title'));
+function promptAtVenue() {
+  if (seenPrompt || $('dialog[open]')) return;
+  const reachedTitle = venueTitle.getBoundingClientRect().top <= innerHeight * .55;
+  if (reachedTitle && venue.getBoundingClientRect().bottom > innerHeight * .5) showRsvp();
 }
 
+setActiveChapter();
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
