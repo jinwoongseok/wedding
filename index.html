@@ -41,14 +41,12 @@
     <symbol id="i-text" viewBox="0 0 24 24"><path d="M21 12q0 8-9 8a13 13 0 0 1-4-.7L3 21l1.2-4.6A8 8 0 0 1 3 12c0-11 18-11 18 0Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/></symbol>
   </svg>
 
-  <audio id="soundtrack" loop preload="none">
-    <source src="assets/venetian-gondola-song.mp3" type="audio/mpeg">
-  </audio>
+  <audio id="soundtrack" autoplay loop preload="auto"></audio>
 
   <main id="top">
     <header class="cover-page">
       <div class="masthead">
-        <button id="music" class="tool js-only" type="button" aria-pressed="false" aria-label="배경음악 재생" title="멘델스존 · 베네치아 곤돌라 노래">
+        <button id="music" title="Jack Johnson · Better Together" class="tool js-only" type="button" hidden aria-pressed="false" aria-label="배경음악 재생">
           <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
@@ -80,7 +78,6 @@
       </nav>
 
       <section id="invitation" aria-labelledby="letter-title">
-        <p class="label" lang="en">Invitation</p>
         <h2 id="letter-title">초대합니다</h2>
         <img class="letter-bloom" src="assets/bloom.svg" width="236" height="88" alt="">
         <div class="letter">
@@ -96,10 +93,10 @@
       </section>
 
       <section id="day" class="tinted" aria-labelledby="day-title">
-        <p class="label" lang="en">Wedding Day</p>
-        <h2 id="day-title">2027년 5월</h2>
-        <p class="full-date">5월 9일 일요일 낮 12시 10분</p>
+        <h2 id="day-title">예식 안내</h2>
+        <p class="full-date"><time datetime="2027-05-09T12:10:00+09:00">2027년 5월 9일 일요일 낮 12시 10분</time></p>
         <table class="calendar" aria-label="2027년 5월 달력">
+          <caption>5월</caption>
           <thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead>
           <tbody>
             <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
@@ -117,8 +114,7 @@
       </section>
 
       <section id="gallery" aria-labelledby="gallery-title">
-        <p class="label" lang="en">Gallery</p>
-        <h2 id="gallery-title">우리의 순간들</h2>
+        <h2 id="gallery-title">갤러리</h2>
         <div class="album" id="album">
           <button type="button" aria-haspopup="dialog" data-photo="assets/photos/0655.webp">
             <img loading="lazy" decoding="async" width="420" height="630" src="assets/photos/0655-thumb.webp" alt="신영을 올려다보며 꽃다발을 안은 진웅">
@@ -197,7 +193,6 @@
       </section>
 
       <section id="venue" class="tinted" aria-labelledby="venue-title">
-        <p class="label" lang="en">Location</p>
         <h2 id="venue-title">오시는 길</h2>
         <div class="destination">
           <h3>루이비스 중구 <span>18층 다산홀</span></h3>
@@ -206,18 +201,15 @@
             <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>주소 복사
           </button>
         </div>
-        <div class="venue-map">
-          <a href="https://map.kakao.com/link/map/14921865" target="_blank" rel="noopener noreferrer">
-            <img class="venue-plan" src="https://t1.kakaocdn.net/roughmap/imgmap/b1e672c9cb5e7f71ccfc060a1d571a60d6816cf150d4656c660b64b997e80ec3"
-              alt="충정로역 4번 출구에서 루이비스웨딩홀 중구점까지의 카카오맵 약도" width="358" height="238" loading="lazy">
-            <span class="map-caption">
-              <img src="https://t1.kakaocdn.net/localimg/localimages/07/2018/pc/common/logo_kakaomap.png" width="72" height="16" alt="카카오맵" loading="lazy">
-              지도 크게 보기
-            </span>
-          </a>
-        </div>
+        <a class="venue-map" id="venue-map" href="directions.html">
+          <img class="venue-plan" src="assets/directions/venue-map.jpg"
+            alt="루이비스 중구와 서울역 셔틀버스 승차 위치" width="865" height="600" loading="lazy">
+          <span class="map-caption">예식장 약도 및 셔틀버스 길안내
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+          </span>
+        </a>
         <div class="actions map-actions">
-          <a class="action primary" href="https://map.kakao.com/link/map/14921865" target="_blank" rel="noopener noreferrer">카카오맵</a>
+          <a class="action" href="https://map.kakao.com/link/map/14921865" target="_blank" rel="noopener noreferrer">카카오맵</a>
           <a class="action" href="https://map.naver.com/p/search/루이비스웨딩홀%20중구점" target="_blank" rel="noopener noreferrer">네이버 지도</a>
           <button class="action js-only" id="open-tmap" type="button" aria-haspopup="dialog">티맵</button>
         </div>
@@ -228,19 +220,21 @@
           </div>
           <div>
             <dt>셔틀버스</dt>
-            <dd>서울역 서부 롯데마트 앞에서 10분 간격으로 운행합니다.<span>1·4호선 1번 출구, 공항철도 3번 출구</span></dd>
+            <dd>서울역 서부 방면 <strong>롯데마트 서울역점 입구 앞</strong>에서 10분 간격으로 운행합니다.<span>1·4호선 1번 출구, 공항철도 3번 출구</span>
+              <a class="venue-link" href="directions.html#shuttle">셔틀버스 타는 곳 보기<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            </dd>
           </div>
           <div>
             <dt>자가용</dt>
-            <dd>내비게이션에 <strong>한국경제신문사</strong>를 검색해 주세요. 건물 지하주차장을 이용하실 수 있습니다.</dd>
+            <dd>내비게이션에 <strong>한국경제신문사</strong>를 검색해 주세요. 건물 지하주차장을 이용하실 수 있습니다.
+              <span class="parking"><strong>2시간 무료주차</strong> (*미등록 시 요금 발생)<br>최초 30분 3천원 / 이후 15분당 천원</span>
+            </dd>
           </div>
         </dl>
-        <a class="venue-link" href="https://lvwedding.co.kr/n_sub01/n_sub01_02.html" target="_blank" rel="noopener noreferrer">예식장 약도 보기</a>
         <div class="venue-rsvp js-only"><button type="button" class="action" data-rsvp aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>참석 여부 알려주기</button></div>
       </section>
 
       <section id="gift" aria-labelledby="gift-title">
-        <p class="label" lang="en">With Love</p>
         <h2 id="gift-title">마음 전하실 곳</h2>
         <p class="gratitude">멀리서도 보내주시는 따뜻한 축하에<br>깊이 감사드립니다.</p>
         <div class="accounts">
@@ -287,7 +281,6 @@
         <a class="to-top" href="#top">
           <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>맨 위로
         </a>
-        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Mendelssohn.Venetianisches.Gondellied.opus.30.6.ogg" target="_blank" rel="noopener noreferrer">♫ 멘델스존 · 베네치아 곤돌라 노래</a>
       </footer>
     </div>
   </main>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>약도 및 셔틀버스 길안내 | 루이비스 중구</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+  </svg>
+  <header class="guide-bar">
+    <a href="index.html#venue-map" aria-label="청첩장 오시는 길로 돌아가기"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <h1>약도 및 셔틀버스 길안내</h1>
+  </header>
+  <main>
+    <section class="guide-venue" aria-labelledby="hall">
+      <h2 id="hall">루이비스 중구 18층 다산홀</h2>
+      <p>서울 중구 청파로 463 한국경제신문사</p>
+      <div id="map-scroll" tabindex="0" role="region" aria-label="예식장 약도">
+        <img src="assets/directions/venue-map.jpg" width="865" height="600" alt="충정로역 4번 출구 근처 한국경제신문사에 위치한 예식장과 서울역 롯데마트 앞 셔틀버스 타는 곳">
+      </div>
+      <button class="text-copy js-only" id="map-zoom" type="button" aria-pressed="false" aria-controls="map-scroll">
+        <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg><span>약도 크게 보기</span>
+      </button>
+      <p>2·5호선 <strong>충정로역 4번 출구</strong>에서 도보 약 3분</p>
+    </section>
+    <section id="shuttle" class="tinted" aria-labelledby="shuttle-title">
+      <h2 id="shuttle-title">서울역 셔틀버스</h2>
+      <p class="pickup"><strong>롯데마트 서울역점 입구 앞</strong>에서<br>10분마다 출발하며 예식장까지 약 5분 걸립니다.</p>
+      <div class="routes">
+        <article>
+          <h3>지하철 1·4호선</h3>
+          <p>서울역 <strong>1번 출구</strong>에서 에스컬레이터를 타고 지상으로 올라오세요. 롯데아울렛 자라(ZARA) 매장과 롯데마트 사이로 직진하세요.</p>
+          <p>주차장 앞 횡단보도를 건너 계단을 내려가면 셔틀버스 타는 곳이 보입니다.</p>
+          <div class="route-media">
+            <details>
+              <summary class="action"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg><span>사진으로 보기</span><span>사진 접기</span></summary>
+              <img loading="lazy" src="assets/directions/subway.jpg" width="800" height="6323" alt="1·4호선 서울역에서 자라 매장 옆길, 주차장 횡단보도와 계단을 거쳐 루이비스 셔틀버스에 타는 순서">
+              <button type="button" class="action js-only">사진 접기</button>
+            </details>
+            <a class="action" href="https://youtu.be/2ERuGVvdQOw" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>영상으로 보기</a>
+          </div>
+        </article>
+        <article>
+          <h3>KTX · 기차</h3>
+          <p>서울역 승강장에서 올라와 <strong>‘나가는 곳(서부)’</strong> 표지를 따라가세요. 왼쪽 <strong>3번 출구</strong>로 나와 주차장까지 직진하세요.</p>
+          <p>주차장 앞 횡단보도를 건너 계단을 내려가면 셔틀버스 타는 곳이 보입니다.</p>
+          <div class="route-media">
+            <details>
+              <summary class="action"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg><span>사진으로 보기</span><span>사진 접기</span></summary>
+              <img loading="lazy" src="assets/directions/train.jpg" width="800" height="7200" alt="서울역 기차 승강장에서 서부역 방면 3번 출구, 주차장 횡단보도와 계단을 거쳐 루이비스 셔틀버스에 타는 순서">
+              <button type="button" class="action js-only">사진 접기</button>
+            </details>
+            <a class="action" href="https://youtu.be/Gx_bFKFamWw" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>영상으로 보기</a>
+          </div>
+        </article>
+        <article>
+          <h3>공항철도</h3>
+          <p>서울역 <strong>3번 출구</strong>에서 서부역 방면 롯데마트 입구 앞으로 오세요.</p>
+        </article>
+      </div>
+      <div class="guide-sources">
+        <a href="https://lvwedding.co.kr/n_sub01/n_sub01_02.html" target="_blank" rel="noopener noreferrer">예식장 공식 약도</a>
+        <a href="https://acidic-chopper-a8b.notion.site/d07ecaa82ab34e3bbfb95e21d63d6b12?source=copy_link" target="_blank" rel="noopener noreferrer">셔틀버스 안내 원문</a>
+      </div>
+    </section>
+  </main>
+  <a class="action guide-back" href="index.html#venue-map"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>청첩장으로 돌아가기</a>
+  <script>
+    document.documentElement.classList.add('js');
+    const map = document.getElementById('map-scroll');
+    const zoom = document.getElementById('map-zoom');
+    function toggleMap() {
+      const expanded = map.classList.toggle('enlarged');
+      zoom.setAttribute('aria-pressed', String(expanded));
+      zoom.querySelector('span').textContent = expanded ? '약도 줄이기' : '약도 크게 보기';
+      map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+    }
+    map.querySelector('img').addEventListener('click', toggleMap);
+    zoom.addEventListener('click', toggleMap);
+    for (const photos of document.querySelectorAll('.route-media details')) {
+      photos.querySelector('button').addEventListener('click', () => {
+        photos.open = false;
+        photos.querySelector('summary').focus({ preventScroll: true });
+        photos.closest('article').scrollIntoView({ behavior: 'instant' });
+      });
+    }
+  </script>
+</body>
+</html>

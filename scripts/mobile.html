@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>청첩장 모바일 미리보기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; background: #e1e5dc; color: #42513d; font: 14px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; }
+    iframe { width: min(100%, var(--width, 390px)); height: min(844px, 100%); border: none; box-shadow: 0 6px 42px #25382716; }
+    aside { position: fixed; left: calc(50% + 256px); top: 50%; transform: translateY(-50%); }
+    h1 { margin: 0 0 16px; font-size: 17px; font-weight: 500; }
+    div { display: flex; gap: 4px; }
+    button { cursor: pointer; background: #fcfbf7; color: inherit; border: 0; border-radius: 6px; font: inherit; padding: 8px 12px; }
+    button[aria-pressed=true] { background: #59694e; color: #fff; }
+    a { display: block; margin-top: 20px; color: inherit; text-underline-offset: 4px; }
+    @media (max-width: 910px) { aside { display: none; } }
+    @media (max-width: 480px) { iframe { width: 100%; height: 100%; } }
+  </style>
+</head>
+<body>
+  <iframe title="모바일 청첩장" src="preview.html" allow="autoplay"></iframe>
+  <aside>
+    <h1>모바일 미리보기</h1>
+    <div role="group" aria-label="화면 너비">
+      <button aria-pressed="false">320px</button>
+      <button aria-pressed="true">390px</button>
+      <button aria-pressed="false">430px</button>
+    </div>
+    <a href="preview.html">전체 화면으로 보기</a>
+  </aside>
+  <script>
+    const buttons = document.querySelectorAll('button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        document.body.style.setProperty('--width', button.textContent);
+        for (const other of buttons) other.setAttribute('aria-pressed', String(button === other));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -185,6 +185,7 @@ const digits = phone => phone.replace(/\D/g, '');
 const callable = phone => /^0\d{8,10}$/.test(digits(phone)) && !/^0+$/.test(digits(phone));
 const track = $('#soundtrack');
 const music = $('#music');
+music.hidden = !track.hasAttribute('src');
 track.volume = .35;
 function positionMusic() {
   music.classList.toggle('playing-away', !track.paused && scrollY > 100);
@@ -197,7 +198,26 @@ function indicatePlayback(playing) {
 track.addEventListener('playing', () => indicatePlayback(true));
 track.addEventListener('pause', () => indicatePlayback(false));
 addEventListener('scroll', positionMusic, { passive: true });
+
+// If the browser requires a gesture, retry until playback or an explicit choice.
+const startEvents = ['click', 'touchend', 'keydown'];
+function stopAutoStart() {
+  for (const name of startEvents) document.removeEventListener(name, tryAutoStart, true);
+}
+function tryAutoStart(event) {
+  if (event && (!event.isTrusted || music.contains(event.target))) return;
+  if (track.paused) track.play().catch(() => {});
+}
+if (!music.hidden) {
+  track.addEventListener('playing', stopAutoStart, { once: true });
+  for (const name of startEvents) {
+    document.addEventListener(name, tryAutoStart, { capture: true, passive: true });
+  }
+  tryAutoStart();
+}
 music.addEventListener('click', async () => {
+  stopAutoStart();
+  track.autoplay = false;
   if (!track.paused) return track.pause();
   try {
     if (track.error || track.networkState === 3) track.load();
@@ -210,7 +230,7 @@ music.addEventListener('click', async () => {
 
 const photos = $$('.album [data-photo]');
 const more = $('#more');
-const initialCount = 12;
+const initialCount = 9;
 function gallerySize(expanded) {
   photos.forEach((photo, i) => { photo.hidden = !expanded && i >= initialCount; });
   more.setAttribute('aria-expanded', String(expanded));
@@ -381,7 +401,13 @@ const venue = $('#venue');
 const venueTitle = $('#venue-title');
 const endpoint = $('meta[name="rsvp-endpoint"]')?.content;
 let responseId;
-let seenPrompt = false;
+// Returning from the route guide should leave the map unobstructed.
+let seenPrompt = location.hash === '#venue-map' || history.state?.returningFromGuide === true;
+for (const link of $$('.venue-map, .venue-link')) {
+  link.addEventListener('click', () => {
+    history.replaceState({ ...history.state, returningFromGuide: true }, '');
+  });
+}
 
 function showRsvp() {
   if (rsvp.hasAttribute('open')) return;
@@ -413,8 +439,8 @@ form.addEventListener('submit', async event => {
     return;
   }
 
-  if (!endpoint || location.protocol === 'file:') {
-    status.textContent = '미리보기입니다. 실제 회신은 온라인 청첩장에서 보내주세요.';
+  if (!endpoint || !publicLink) {
+    status.textContent = '미리보기에서는 회신을 저장하지 않습니다.';
     return;
   }
 
@@ -466,11 +492,21 @@ $('#tmap-options [data-copy]').addEventListener('click', event => {
   copyText(event.currentTarget.dataset.copy, '목적지를 복사했습니다.');
 });
 
-const venuePlan = $('.venue-plan');
-function hideUnavailableMap() {
-  $('.venue-map').hidden = true;
-}
-venuePlan.addEventListener('error', hideUnavailableMap);
-if (venuePlan.complete && !venuePlan.naturalWidth) hideUnavailableMap();
-
 root.classList.add('js');
+
+// Leave content visible on older browsers and when motion is reduced.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      target.classList.add('entered');
+    }
+  });
+  for (const item of $$(`
+    .paper section > h2, .letter-bloom, .letter p, .family, .contact-open,
+    .full-date, .calendar, #countdown, #save, .album button, #more,
+    .destination, .venue-map, .map-actions, .directions > div, .venue-rsvp,
+    .gratitude, .accounts, footer p
+  `)) reveal.observe(item);
+}

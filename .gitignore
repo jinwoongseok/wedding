@@ -3,3 +3,6 @@ node_modules/
 public/
 *.zip
 .env*
+/local/
+/preview/
+*.sqlite*
